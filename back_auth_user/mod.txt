@@ -1,0 +1,42 @@
+
+/model ChaineMessage {
+ id Int @id @default(autoincrement())
+ name String?
+
+
+ message MessageVaovao[]
+ chaineVaovao ChaineMessageOnUserVaovao[]
+}
+
+
+model MessageVaovao {
+ id Int @id @default(autoincrement())
+ content  String @db.LongText
+ chaineMessageId Int
+ userVaovaoId Int
+
+
+ chaine ChaineMessage @relation(references: [id], fields: [chaineMessageId], onDelete: Cascade)
+ user UserVaovao @relation(references: [id], fields: [userVaovaoId], onDelete: Cascade)
+}
+
+
+model UserVaovao {
+ id Int @id @default(autoincrement())
+ name String
+
+
+ message MessageVaovao[]
+ chaineVaovao ChaineMessageOnUserVaovao[]
+}
+
+
+model ChaineMessageOnUserVaovao {
+ id Int @id @default(autoincrement())
+ chaineMessageId Int
+ userVaovaoId Int
+
+
+ chaine ChaineMessage @relation(references: [id], fields: [chaineMessageId], onDelete: Cascade)
+ user UserVaovao @relation(references: [id], fields: [userVaovaoId], onDelete: Cascade)
+}*/
